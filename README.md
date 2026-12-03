@@ -18,7 +18,7 @@ No build step, no account, no server code: everything runs in the browser, and y
    npm install
    npm run vendor
    ```
-   (`npm run vendor` copies the free fonts into `app/library/fonts/`; this repository ships without them.)
+   (`npm run vendor` copies three free starter fonts (Michroma, Tektur and Monoton, the ones the first flyer uses) into `app/library/fonts/`. Add more by dropping font files onto the flyer, or list more [Fontsource](https://fontsource.org) fonts in `tools/vendor.mjs` and `package.json`.)
 4. Start the local server and open http://localhost:8020:
    ```bash
    python3 -I tools/serve.py app 8020

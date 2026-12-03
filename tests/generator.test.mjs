@@ -258,6 +258,7 @@ test('contrast repair: light color, else outline and shadow', () => {
   const d = gen(11);
   const t = d.layers.find(l => l.role === 'title');
   t.data.color = d.palette[0]; // dark on dark
+  delete t.data.outline; delete t.data.shadow; // the generated look may already outline it (depends on the fonts present)
   fixContrast(d, l => (l === t ? [0.01, 0.02] : []));
   assert.equal(t.data.color, d.palette[4]);
   const busy = gen(12), b = busy.layers.find(l => l.role === 'title');

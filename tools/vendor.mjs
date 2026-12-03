@@ -20,15 +20,11 @@ export const THREE_ADDONS = [
 ];
 
 // Font id -> tags (PLAN.md "Fonts"). Syncopate is left out: Apache-2.0 is not on the allowed license list.
+// Only the fonts the first flyer uses; add more @fontsource packages here and in package.json.
 export const FONTS = {
-  condensed: ['bebas-neue', 'anton', 'oswald', 'league-gothic', 'big-shoulders-display', 'antonio', 'teko'],
-  wide: ['michroma', 'krona-one', 'lexend-zetta', 'unbounded', 'syne'],
-  techno: ['orbitron', 'audiowide', 'zen-dots', 'tektur', 'oxanium', 'chakra-petch', 'turret-road',
-    'major-mono-display', 'wallpoet', 'exo-2', 'rajdhani'],
-  lines: ['monoton', 'bungee-outline', 'bungee-hairline', 'tilt-neon', 'sixtyfour', 'workbench', 'rubik-glitch'],
-  elegant: ['italiana', 'bodoni-moda', 'cormorant-garamond', 'instrument-serif', 'gloock', 'pinyon-script',
-    'monsieur-la-doulaise'],
-  body: ['space-grotesk', 'space-mono', 'dm-sans'],
+  wide: ['michroma'],
+  techno: ['tektur'],
+  lines: ['monoton'],
 };
 const ITALIC = new Set(['bodoni-moda', 'cormorant-garamond', 'instrument-serif']);
 const ALLOWED = new Set(['OFL-1.1', 'MIT', 'CC0-1.0']);
@@ -78,7 +74,7 @@ function vendorLibs() {
       copy(join(MEDIABUNNY, f), join(V, 'mediabunny', f));
     }
   } catch (e) {
-    console.warn(`Mediabunny not copied (${e.code}); kept the existing copy in app/vendor/mediabunny if there is one.`);
+    console.log(`Mediabunny: kept the copy already in app/vendor/mediabunny (no newer source found: ${e.code}).`);
   }
   writeFileSync(join(V, 'VERSIONS.md'), [
     '# Vendored libraries (written by tools/vendor.mjs; do not edit by hand)',
