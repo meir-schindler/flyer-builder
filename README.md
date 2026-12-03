@@ -2,20 +2,24 @@
 
 A browser app for designing event flyers, with 3D, effects and looping animation:
 - **Instagram Reel 9:16**: MP4 video that loops cleanly, plus a cover image
-- **Instagram Post 4:5**: PNG or JPEG
+- **Instagram Post 4:5** (1080×1350, or large 1350×1687) and **Instagram Post 3:4** (1080×1440): PNG or JPEG
 - **US Letter print**: PDF at 300 dpi with optional bleed and crop marks
+- **Custom size**: any width and height in pixels
+
+A design adapts when you switch sizes: layers keep their place as a share of the flyer.
 
 No build step, no account, no server code: everything runs in the browser, and your own pictures, fonts and templates stay in your browser's storage.
 
 ## Run it
-1. Install [Node.js](https://nodejs.org) 20 or newer and Python 3.
-2. In this folder:
+1. Get the files: click the green **Code** button at the top of this page → **Download ZIP**, then double-click the ZIP to unpack it (or `git clone` the repository).
+2. Install [Node.js](https://nodejs.org) 20 or newer and Python 3.
+3. Open a terminal in the unpacked folder and run:
    ```bash
    npm install
    npm run vendor
    ```
    (`npm run vendor` copies the free fonts into `app/library/fonts/`; this repository ships without them.)
-3. Start the local server and open http://localhost:8020:
+4. Start the local server and open http://localhost:8020:
    ```bash
    python3 -I tools/serve.py app 8020
    ```
