@@ -1,0 +1,26 @@
+{
+ "name": "Starfield Chrome Reel",
+ "note": "Example 1 laid out for a 9:16 Reel: text inside the Reel safe area, reveals one after another, everything hides again in the last second so the video loops. Hero: two chrome Hand Nadia models (one mirrored) holding the halo; the credit line at the bottom is required (CC BY 4.0).",
+ "background": "#000000",
+ "palette": ["#04030a","#6a63e8","#c7aee6","#ff7a2a","#ffffff"],
+ "events": [{"series":"Your Series","date":"2026-08-28","start":"17:00","end":"23:00","venue":"","address":"","link":"","notes":"","guests":[{"name":"Special Guest","city":"","genre":"","time":""}],"custom":{}}],
+ "globalEffects": [],
+ "layers": [
+  {"type":"background","name":"Starfield","x":0.5,"y":0.5,"w":1,"h":1,"locked":true,"data":{"kind":"stars","c1":"#000000","c2":"#ffffff","c3":"#d6ceff","density":0.6,"glints":0.55,"variant":4}},
+  {"type":"shape","name":"Chrome halo","x":0.5,"y":0.4308,"w":0.5808,"h":0.3712,"data":{"shape":"ring","fill":"#6a63e8","fill2":"#1a1450","bands":3,"thickness":0.075},"effects":[{"effect":"warp","params":{"amount":0.012,"scale":2.5}},{"look":"chrome-cosmos","macros":[0.75,0.55]}],"anim":{"in":"fade","delay":0,"dur":1.2,"out":true,"loop":"pulse","cycles":3,"loopAmount":0.02}},
+  {"type":"model","name":"Hero hand, left","x":0.3152,"y":0.5512,"w":0.5456,"h":0.5321,"rotation":-12,"data":{"source":"file","src":"lib:models/hand-nadia.glb","look":"chrome","tint":"#ffffff","roughness":0.1,"envPreset":"neon","yaw":-62,"pitch":8,"roll":0,"mirror":true,"zoom":1,"spin":0,"float":0,"exposure":1}},
+  {"type":"model","name":"Hero hand, right","x":0.6848,"y":0.5512,"w":0.5456,"h":0.5321,"rotation":12,"data":{"source":"file","src":"lib:models/hand-nadia.glb","look":"chrome","tint":"#ffffff","roughness":0.1,"envPreset":"neon","yaw":-62,"pitch":8,"roll":0,"mirror":false,"zoom":1,"spin":0,"float":0,"exposure":1}},
+  {"type":"shape","name":"Sparkle","x":0.28,"y":0.2637,"w":0.044,"h":0.0433,"data":{"shape":"star4","fill":"#ffffff","glow":0.012,"glowColor":"#cfc8ff"},"anim":{"in":"flicker","delay":1,"dur":1.2,"out":true,"loop":"pulse","cycles":6,"loopAmount":0.15}},
+  {"type":"shape","name":"Sparkle","x":0.4472,"y":0.5112,"w":0.0308,"h":0.0309,"data":{"shape":"star4","fill":"#ffffff","glow":0.01,"glowColor":"#cfc8ff"},"anim":{"in":"flicker","delay":1.3,"dur":1.2,"out":true,"loop":"pulse","cycles":6,"loopAmount":0.15}},
+  {"type":"shape","name":"Sparkle","x":0.7288,"y":0.4396,"w":0.0352,"h":0.0371,"data":{"shape":"star4","fill":"#ffffff","glow":0.01,"glowColor":"#cfc8ff"},"anim":{"in":"flicker","delay":1.6,"dur":1.2,"out":true,"loop":"pulse","cycles":6,"loopAmount":0.15}},
+  {"type":"text","name":"Logo","x":0.5027,"y":0.1802,"w":0.4945,"h":0.0371,"data":{"text":"{artist}","font":"Tektur","weight":700,"case":"upper","size":0.0371,"fit":"width","fill":false,"outline":{"color":"#c7aee6","width":0.022,"double":true},"tracking":0.02},"anim":{"in":"glitch","delay":0.3,"dur":1,"out":true}},
+  {"type":"text","name":"Presents","x":0.5176,"y":0.2167,"w":0.176,"h":0.0186,"data":{"text":"Presents","font":"Michroma","size":0.0099,"case":"upper","color":"#ffffff","tracking":0.12},"anim":{"in":"fade","delay":1.1,"dur":0.6,"out":true}},
+  {"type":"text","name":"Date","x":0.1436,"y":0.1641,"w":0.1584,"h":0.0433,"data":{"text":"{month} {day}\n{year}","font":"Michroma","size":0.0102,"case":"upper","color":"#ffffff","tracking":0.12,"lineHeight":2,"fit":"box"},"anim":{"in":"typewriter","delay":1.4,"dur":0.8,"out":true}},
+  {"type":"text","name":"Time","x":0.8934,"y":0.1641,"w":0.088,"h":0.0433,"data":{"text":"{start}\n{end}","font":"Michroma","size":0.0102,"case":"upper","color":"#ffffff","tracking":0.12,"lineHeight":2,"fit":"box"},"anim":{"in":"typewriter","delay":1.4,"dur":0.8,"out":true}},
+  {"type":"text","name":"Series (vertical)","x":0.5158,"y":0.3801,"w":0.0704,"h":0.2289,"data":{"text":"{series}","font":"Michroma","size":0.0248,"case":"upper","color":"#c7aee6","vertical":true,"lineHeight":2.05,"fit":"box"},"anim":{"in":"typewriter","delay":2.2,"dur":1.2,"out":true}},
+  {"type":"text","name":"Guests","x":0.5,"y":0.5819,"w":0.8184,"h":0.0402,"data":{"text":"{guests_line}","font":"Tektur","weight":400,"size":0.0371,"case":"upper","fill":false,"outline":{"color":"#ffffff","width":0.02,"double":true},"tracking":0.55,"fit":"width"},"anim":{"in":"glitch","delay":2.8,"dur":1.2,"out":true}},
+  {"type":"text","name":"Credit (3D hand)","x":0.5,"y":0.612,"w":0.8,"h":0.011,"data":{"text":"3D hand: Hand Nadia by 3dscanservice, CC BY 4.0, Sketchfab","font":"Michroma","size":0.0055,"color":"#8e88c0","tracking":0.06,"align":"center","fit":"box"}}
+ ],
+ "format": "reel",
+ "duration": 15
+}

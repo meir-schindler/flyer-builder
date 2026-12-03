@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyer Builder</title>
+<link rel="stylesheet" href="css/app.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/three.module.js",
+    "three/addons/": "./vendor/three/addons/",
+    "opentype": "./vendor/opentype/opentype.min.mjs",
+    "fflate": "./vendor/fflate/fflate.mjs",
+    "qrcode": "./vendor/qrcode/qrcode.mjs",
+    "mediabunny": "./vendor/mediabunny/mediabunny.min.mjs"
+  }
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <strong class="brand">Flyer Builder</strong>
+  <label>Format <select id="format"></select></label>
+  <span id="customSize" hidden><input id="customW" type="number" min="64" max="8000" step="1"> × <input id="customH" type="number" min="64" max="8000" step="1"> px</span>
+  <details class="menu" id="fileMenu"><summary>File</summary><div class="menuBody">
+    <button id="fileBlank">Start a blank flyer</button>
+    <hr>
+    <button id="fileSave">Save this flyer as a file (.flyer)…</button>
+    <button id="fileOpen">Open a .flyer file or backup…</button>
+    <hr>
+    <button id="fileBackup">Back up my library (.zip)…</button>
+    <button id="fileRestore">Restore from a backup…</button>
+    <small id="lastBackup" class="muted"></small>
+    <hr>
+    <a href="guide.html" target="_blank" rel="noopener" title="The manual opens in a new tab">Manual</a>
+  </div></details>
+  <label>Template <select id="template"></select></label><button id="applyTemplate">Apply</button>
+  <details class="menu" id="tplMenu"><summary>Templates</summary><div class="menuBody">
+    <button id="tplSaveOver" title="Save (⌘S)">Save</button>
+    <button id="tplSave">Save as a new template…</button>
+    <small id="tplWorking" class="muted"></small>
+    <hr>
+    <button id="tplExport">Save this flyer as a template file (.flyer)…</button>
+    <button id="tplImport">Open a template file…</button>
+    <hr>
+    <button id="tplRename">Rename the chosen template… (yours only)</button>
+    <button id="tplDelete">Delete the chosen template (yours only)</button>
+  </div></details>
+  <span class="sep"></span>
+  <button id="undo" title="Undo (⌘Z)">↶ Undo</button><button id="redo" title="Redo (⇧⌘Z)">↷ Redo</button>
+  <span class="sep"></span>
+  <details class="menu add" id="addMenu"><summary title="Add a layer to the flyer">Add ▾</summary><div class="menuBody">
+    <button data-add="text">T&nbsp; Text</button><button data-add="image">▣&nbsp; Image</button><button data-add="shape">◆&nbsp; Shape</button><button data-add="background">▦&nbsp; Background</button><button data-add="events" title="A list or calendar of all the events">☰&nbsp; Event list</button><button data-add="model">⬢&nbsp; 3D</button><button data-add="qr" title="A QR code people can scan with their phone">▩&nbsp; QR code</button><button data-add="logo" title="The brand profile's logo">✦&nbsp; Logo</button>
+  </div></details>
+  <span class="sep"></span>
+  <details class="menu" id="safeMenu"><summary title="Pick which dashed guides show on the flyer (never exported)">Safe zones ▾</summary><div class="menuBody"><div id="safeBody"></div><div id="bleedWrap" hidden><hr><label class="check" title="Adds the extra edge print shops trim off"><input id="bleed" type="checkbox"> Bleed 0.125" (print shops)</label></div></div></details>
+  <label><input id="fast" type="checkbox"> Fast preview</label>
+  <span class="grow"></span>
+  <button id="export" class="primary">Export…</button>
+  <details class="menu help" id="helpMenu"><summary title="Help: manual and walkthroughs" aria-label="Help">?</summary><div class="menuBody">
+    <a href="guide.html" target="_blank" rel="noopener" title="The manual opens in a new tab" class="manual">Manual</a>
+    <hr>
+    <strong class="muted small">Walkthroughs: step by step, on screen</strong>
+    <div id="tourList" class="tourList"></div>
+  </div></details>
+</header>
+<div class="main">
+  <aside class="left">
+    <section id="genBox">
+      <h2>Generate</h2>
+      <div class="inline"><button id="genGo" class="primary" title="Make a new flyer from the event details">Generate</button><button id="genVar" title="Six to pick from">Variations</button></div>
+      <div class="form gen">
+        <label class="knob"><span>Calm</span><input id="genWild" type="range" min="0" max="1" step="0.01" value="0.5"><span>Wild</span></label>
+        <label class="knob"><span>Clean</span><input id="genGrit" type="range" min="0" max="1" step="0.01" value="0.3"><span>Gritty</span></label>
+        <label>Hero <select id="genHero" title="What Generate puts in the middle of the flyer"><option value="any">Any</option><option value="mine3d">My 3D models</option><option value="minephoto">My photos</option><option value="lib3d">Built-in 3D</option><option value="shapes">Shapes</option><option value="type">Type only</option></select></label>
+      </div>
+      <p class="hint">Keep when generating again:</p>
+      <div id="genLocks" class="locks"></div>
+    </section>
+    <section>
+      <div id="seriesBox" class="form"></div>
+      <h2>Event details</h2>
+      <nav class="tabs wrap" id="eventTabs"></nav>
+      <form id="eventForm" class="form" autocomplete="off"></form>
+      <p class="hint">Text boxes show these through slots like {date}; {artist} comes from the brand profile. Click a slot name to copy it.</p>
+      <p id="slotHelp" class="slots"></p>
+    </section>
+    <section>
+      <details id="brandBox"><summary><h2 class="inline-h">Brand profiles</h2></summary><div id="brandForm" class="form"></div></details>
+    </section>
+  </aside>
+  <div class="center">
+  <main class="stage" id="stage">
+    <div class="canvasWrap" id="canvasWrap">
+      <canvas id="gl"></canvas>
+      <canvas id="overlay"></canvas>
+    </div>
+    <div class="dropHint" id="dropHint">Drop images, fonts or 3D models to add them to your library</div>
+  </main>
+  <div class="playbar" id="playbar">
+    <button id="play" title="Play / pause (Space)">▶</button>
+    <input id="scrub" type="range" min="0" max="15" step="0.0333" value="0" aria-label="Time">
+    <output id="clock">0.0 / 15 s</output>
+    <label title="How long the Reel is; it loops">Length <select id="duration"></select></label>
+    <label title="Frames per second in the MP4. 60 shows fast flicker and strobes; the export takes about twice as long">Frame rate <select id="fps"></select></label>
+    <button id="setCover" title="Use the frame shown as the cover image of the Reel">Cover = this frame</button>
+    <span id="coverInfo" class="muted small"></span>
+  </div>
+  <div class="statusbar muted" id="status" aria-live="polite"></div>
+  </div>
+  <aside class="right">
+    <button id="openLib" class="libBtn" title="Images, 3D models, fonts, colors and Looks: built-in and your own">Library <small>images · 3D · fonts · colors · Looks</small></button>
+    <section>
+      <h2>Layers <span class="muted small">(top = front · ⇧-click for several)</span></h2>
+      <div id="setChips" class="setChips"></div>
+      <ul id="layers" class="layers"></ul>
+    </section>
+    <section id="inspector"></section>
+  </aside>
+</div>
+<aside id="libDrawer" class="drawer" hidden aria-label="Library"></aside>
+<dialog id="exportDialog">
+  <form method="dialog" class="form">
+    <h2>Export</h2>
+    <label><input type="radio" name="kind" value="mp4"> MP4 video (Reel, loops)</label>
+    <label><input type="radio" name="kind" value="png" checked> PNG (Instagram)</label>
+    <label><input type="radio" name="kind" value="jpeg"> JPEG</label>
+    <label><input type="radio" name="kind" value="pdf"> PDF (print)</label>
+    <label><input type="checkbox" name="double"> 2× size (PNG/JPEG)</label>
+    <label><input type="checkbox" name="marks" checked> Crop marks (PDF with bleed)</label>
+    <label><input type="checkbox" name="cover" checked> Also save the cover image (MP4)</label>
+    <label>File name <input type="text" name="fileName" id="exportName" spellcheck="false" autocomplete="off"><span id="exportExt" class="muted"></span></label>
+    <p class="hint" id="exportNote"></p>
+    <p class="hint small">Files go to your browser's download folder. To pick the folder each time: Chrome → Settings → Downloads → "Ask where to save each file"; Safari → Settings → General → "File download location: Ask for each download".</p>
+    <h3>Proofread</h3>
+    <p id="proofSummary" class="hint"></p>
+    <ul id="proof" class="proof"></ul>
+    <menu><button value="cancel">Cancel</button><button value="ok" class="primary" id="doExport">Export</button></menu>
+  </form>
+</dialog>
+<dialog id="tplEventsDialog">
+  <form method="dialog">
+    <h2>Apply <span id="tplEventsName"></span></h2>
+    <p>Use the template's event details, or keep the ones on screen?</p>
+    <p class="hint">Event details are the dates, times, venue, guests, link, notes and your own fields. The design is replaced either way (Undo brings it back).</p>
+    <menu><button value="keep" autofocus>Keep the ones on screen</button><button value="template">Use the template's</button><button value="cancel">Cancel</button></menu>
+  </form>
+</dialog>
+<dialog id="varDialog">
+  <form method="dialog">
+    <h2>Variations</h2>
+    <p class="hint">Click one to use it (Undo goes back). The rest are made one by one.</p>
+    <div id="varGrid" class="varGrid"></div>
+    <menu><button value="cancel">Close</button></menu>
+  </form>
+</dialog>
+<input type="file" id="tplPick" accept=".flyer,.json,application/json" hidden>
+<input type="file" id="flyerPick" accept=".flyer,.zip,application/zip" hidden>
+<input type="file" id="filePick" multiple accept="image/*,.ttf,.otf,.woff,.woff2,.stl,.glb,.gltf,.obj,.ply,.drc" hidden>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

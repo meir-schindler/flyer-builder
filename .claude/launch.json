@@ -1,0 +1,16 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "flyer-builder",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-I",
+        "tools/serve.py",
+        "app",
+        "8020"
+      ],
+      "port": 8020
+    }
+  ]
+}

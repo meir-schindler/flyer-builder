@@ -1,0 +1,155 @@
+{
+ "version": 1,
+ "note": "Built-in library. This public copy ships without pictures, 3D models, light maps and templates: add your own (see README.md). Fonts are listed in fonts/fonts.json (run `npm run vendor`). Palette colors: [dark, main, accent, hot, light].",
+ "palettes": [
+  {
+   "id": "pal-series-chrome",
+   "name": "Violet Chrome",
+   "tags": [
+    "example 1",
+    "chrome"
+   ],
+   "colors": [
+    "#04030a",
+    "#6a63e8",
+    "#c7aee6",
+    "#ff7a2a",
+    "#ffffff"
+   ]
+  },
+  {
+   "id": "pal-zebra-signal",
+   "name": "Zebra Signal",
+   "tags": [
+    "example 2",
+    "mono"
+   ],
+   "colors": [
+    "#050307",
+    "#f2eef6",
+    "#9b4fd6",
+    "#2fd4e8",
+    "#ffffff"
+   ]
+  },
+  {
+   "id": "pal-gold-cosmos",
+   "name": "Gold Cosmos",
+   "tags": [
+    "afrofuturist",
+    "gold"
+   ],
+   "colors": [
+    "#07050a",
+    "#c8952e",
+    "#f2d27a",
+    "#7a3b12",
+    "#fff6e0"
+   ]
+  },
+  {
+   "id": "pal-ultraviolet",
+   "name": "Ultraviolet",
+   "tags": [
+    "neon"
+   ],
+   "colors": [
+    "#06010f",
+    "#5a2bff",
+    "#c9a2ff",
+    "#ff3df2",
+    "#f5ecff"
+   ]
+  },
+  {
+   "id": "pal-mercury",
+   "name": "Mercury",
+   "tags": [
+    "chrome",
+    "mono"
+   ],
+   "colors": [
+    "#08090b",
+    "#8e96a3",
+    "#d5dbe3",
+    "#4a5260",
+    "#ffffff"
+   ]
+  },
+  {
+   "id": "pal-red-room",
+   "name": "Red Room",
+   "tags": [
+    "sensual"
+   ],
+   "colors": [
+    "#0a0203",
+    "#a3122a",
+    "#ff6b6b",
+    "#ff2a4d",
+    "#ffe4e4"
+   ]
+  },
+  {
+   "id": "pal-nebula",
+   "name": "Nebula",
+   "tags": [
+    "cosmic"
+   ],
+   "colors": [
+    "#03020a",
+    "#3b2a8f",
+    "#e07bd8",
+    "#ff7a3d",
+    "#fbeaff"
+   ]
+  },
+  {
+   "id": "pal-ice",
+   "name": "Ice",
+   "tags": [
+    "cool"
+   ],
+   "colors": [
+    "#02060b",
+    "#2a6fdb",
+    "#9fe4ff",
+    "#e6f7ff",
+    "#ffffff"
+   ]
+  },
+  {
+   "id": "pal-riso-heat",
+   "name": "Riso Heat",
+   "tags": [
+    "print"
+   ],
+   "colors": [
+    "#1d0b2b",
+    "#ff3d6e",
+    "#ffb000",
+    "#ff5a1f",
+    "#ffe9c7"
+   ]
+  },
+  {
+   "id": "pal-velvet",
+   "name": "Velvet",
+   "tags": [
+    "sensual",
+    "elegant"
+   ],
+   "colors": [
+    "#0b0610",
+    "#5b2a6e",
+    "#d9a7c7",
+    "#b5476b",
+    "#f7eaf2"
+   ]
+  }
+ ],
+ "templates": [],
+ "images": [],
+ "models": [],
+ "environments": []
+}

@@ -1,0 +1,31 @@
+{
+  "note": "Trusted places to find more. Download a file, then drop it on the flyer: it goes into Mine. Check each item's license; skip anything marked NC (non-commercial), ND (no changes) or editorial only.",
+  "fonts": [
+    { "name": "Google Fonts", "url": "https://fonts.google.com/", "license": "mostly OFL (free, commercial use OK)" },
+    { "name": "Fontsource", "url": "https://fontsource.org/", "license": "mostly OFL" },
+    { "name": "Velvetyne", "url": "https://velvetyne.fr/", "license": "OFL" },
+    { "name": "Collletttivo", "url": "https://www.collletttivo.it/", "license": "OFL" },
+    { "name": "The League of Moveable Type", "url": "https://www.theleagueofmoveabletype.com/", "license": "OFL" }
+  ],
+  "images": [
+    { "name": "NASA Image and Video Library", "url": "https://images.nasa.gov/", "license": "public domain (NASA)" },
+    { "name": "ESA/Webb images", "url": "https://esawebb.org/images/", "license": "CC BY 4.0: put the credit line on the flyer or caption" },
+    { "name": "ESA/Hubble images", "url": "https://esahubble.org/images/", "license": "CC BY 4.0: credit needed" },
+    { "name": "Smithsonian Open Access", "url": "https://www.si.edu/openaccess", "license": "CC0 (items marked CC0)" },
+    { "name": "The Met Open Access", "url": "https://www.metmuseum.org/art/collection/search?showOnly=openAccess", "license": "CC0 (Open Access items)" },
+    { "name": "Poly Haven textures and light maps", "url": "https://polyhaven.com/hdris", "license": "CC0" },
+    { "name": "ambientCG", "url": "https://ambientcg.com/", "license": "CC0" },
+    { "name": "Unsplash", "url": "https://unsplash.com/", "license": "Unsplash license (free, no credit needed)" },
+    { "name": "Pexels", "url": "https://www.pexels.com/", "license": "Pexels license (free, no credit needed)" }
+  ],
+  "models": [
+    { "name": "Poly Haven models", "url": "https://polyhaven.com/models", "license": "CC0" },
+    { "name": "Smithsonian 3D", "url": "https://3d.si.edu/", "license": "CC0 items only (check each)" },
+    { "name": "NASA 3D Resources", "url": "https://science.nasa.gov/3d-resources/", "license": "free (NASA media guidelines)" },
+    { "name": "Poly Pizza", "url": "https://poly.pizza/", "license": "CC0 or CC BY (check each)" },
+    { "name": "Kenney", "url": "https://kenney.nl/assets", "license": "CC0" },
+    { "name": "Quaternius", "url": "https://quaternius.com/", "license": "CC0" },
+    { "name": "Sketchfab (downloadable)", "url": "https://sketchfab.com/search?features=downloadable&type=models", "license": "set the License filter to CC0 or CC Attribution; free account needed" },
+    { "name": "Scan The World", "url": "https://www.myminifactory.com/scantheworld/", "license": "museum scans; check each license" }
+  ]
+}

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flyer Builder manual</title>
+<style>
+/* Every link that opens a new tab gets the same box-and-arrow mark (like Wikipedia) (screen readers hear "opens in a new tab"). */
+a[target="_blank"]::after { content: ""; content: "" / " (opens in a new tab)"; display: inline-block; width: 0.7em; height: 0.7em; margin-left: 0.25em;
+  vertical-align: 0.05em; background-color: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.3'%3E%3Cpath d='M5 2.5H2v7.5h7.5V7'/%3E%3Cpath d='M7 1.5h3.5V5M10.5 1.5 5.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.3'%3E%3Cpath d='M5 2.5H2v7.5h7.5V7'/%3E%3Cpath d='M7 1.5h3.5V5M10.5 1.5 5.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  :root { --bg: #0b0b10; --panel: #15151d; --line: #2a2a38; --ink: #ece9ff; --muted: #9a96b8; --accent: #a9a4ff; --hot: #ff8a3d; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+  .wrap { display: grid; grid-template-columns: 230px minmax(0, 760px); gap: 32px; max-width: 1060px; margin: 0 auto; padding: 32px 16px 80px; }
+  nav.toc { position: sticky; top: 16px; align-self: start; max-height: calc(100vh - 32px); overflow: auto; font-size: 14px; }
+  nav.toc a { display: block; padding: 2px 0; color: var(--muted); text-decoration: none; }
+  nav.toc a:hover { color: var(--accent); }
+  nav.toc a.sub { padding-left: 12px; font-size: 13px; }
+  @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } nav.toc { position: static; max-height: none; columns: 2; } }
+  h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: .02em; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); margin: 48px 0 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 24px 0 4px; }
+  h4 { font-size: 15px; margin: 16px 0 2px; color: var(--accent); }
+  p, li { color: var(--ink); } .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  code, kbd { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; font-size: 14px; }
+  .note { background: var(--panel); border-left: 3px solid var(--hot); padding: 10px 14px; border-radius: 6px; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; } td, th { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+  .map { display: grid; grid-template-columns: 1fr 2fr 1fr; grid-template-rows: auto 1fr auto; gap: 4px; font-size: 13px; margin: 12px 0; }
+  .map div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+  .map .top { grid-column: 1 / 4; } .map .bar { grid-column: 2; }
+  .copied { position: fixed; z-index: 10; transform: translate(-50%, -100%); padding: 2px 7px; border-radius: 4px; background: var(--accent); color: #111; font-size: 12px; pointer-events: none; white-space: nowrap; }
+  code.slot { cursor: pointer; } code.slot:hover { outline: 1px solid var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <a href="#start"><b>Start here</b></a>
+  <a href="#help">Help and walkthroughs</a>
+  <a href="#screen">The screen</a>
+  <a href="#topbar">Top bar</a>
+  <a href="#details">Event details</a>
+  <a href="#brand" class="sub">Brand profiles</a>
+  <a href="#generate">Generate and Variations</a>
+  <a href="#library">Library</a>
+  <a href="#canvas">The flyer (canvas)</a>
+  <a href="#layers">Layers list</a>
+  <a href="#sets" class="sub">Sets</a>
+  <a href="#settings">Layer settings</a>
+  <a href="#s-text" class="sub">Text</a>
+  <a href="#s-events" class="sub">Event list</a>
+  <a href="#s-image" class="sub">Image</a>
+  <a href="#s-shape" class="sub">Shape</a>
+  <a href="#s-background" class="sub">Background</a>
+  <a href="#s-3d" class="sub">3D</a>
+  <a href="#s-qr" class="sub">QR code</a>
+  <a href="#s-surface" class="sub">Place on surface</a>
+  <a href="#s-flyer" class="sub">Nothing selected (whole flyer)</a>
+  <a href="#motion">Motion (Reels)</a>
+  <a href="#animate" class="sub">Animate any setting (∿)</a>
+  <a href="#effects">Effects and Looks</a>
+  <a href="#reels">Reels and the play bar</a>
+  <a href="#export">Export</a>
+  <a href="#templates">Templates</a>
+  <a href="#save">Saving, moving and backups</a>
+  <a href="#downloads">Getting more fonts, photos and 3D</a>
+  <a href="#keys">Keyboard shortcuts</a>
+  <a href="#trouble">If something goes wrong</a>
+</nav>
+<main>
+<h1>Flyer Builder manual</h1>
+<p class="muted">Make event flyers for Instagram Reels (MP4 video), Instagram posts (PNG) and print (PDF). Everything happens in your browser; nothing is uploaded.</p>
+
+<div class="note"><strong>Back up now and then.</strong> Your own pictures, fonts, templates and brand profiles live inside this browser. Clearing browser data, or moving to a new computer, wipes them. Use <strong>File → Back up my library</strong> and keep the .zip somewhere safe (a cloud folder or a USB stick).</div>
+
+<h2 id="start">Start here</h2>
+<p><b>First time?</b> Open <strong>?</strong> → <strong>Walkthrough 0 · Set up</strong> (5 minutes): it puts your artist name, fonts, colors and logo into a <a href="#brand">brand profile</a>, used on every flyer.</p>
+<ol>
+  <li>Pick a <strong>Format</strong> at the top: Instagram Reel (9:16 video), Instagram Post (4:5 picture) or US Letter (print).</li>
+  <li>Type the event on the left under <strong>Event details</strong>.</li>
+  <li>Pick a <strong>Template</strong> and click <strong>Apply</strong>, press <strong>Generate</strong> for a fresh design, or start from <strong>File → Start a blank flyer</strong>.</li>
+  <li>Change anything you like: click a layer, then use its settings on the right.</li>
+  <li>Click <strong>Export…</strong>, read the proof list, and save the file.</li>
+</ol>
+<p>Your flyer saves itself in the browser as you go. <kbd>⌘Z</kbd> undoes, <kbd>⇧⌘Z</kbd> redoes.</p>
+
+<h2 id="help">Help and walkthroughs</h2>
+<p>The round <strong>?</strong> button at the top right of the app opens:</p>
+<ul>
+  <li><strong>Manual</strong>: this page, in its own browser tab.</li>
+  <li><strong>Walkthroughs</strong>: step-by-step lessons played on top of the app. The screen dims and the control to use lights up, with a card that says what the step is for. You choose the details; when you're ready, click <strong>Next →</strong>. <strong>← Back</strong> goes back and <strong>✕</strong> leaves the walkthrough.</li>
+  <li><strong>Minimize</strong> (or <strong>–</strong> in the card's header, or <kbd>Esc</kbd>) tucks the card into a small <b>Walkthrough · Step N of M · Open ▴</b> button in the bottom-right corner, so you can work freely. Click that button to open the card again. You can also drag the card if it covers something.</li>
+</ul>
+<p>The steps leave the choices to you. Walkthrough 1 also invites you to open each setting you meet and try its other options: everything shows on the flyer at once, and Undo takes it back.</p>
+<table>
+  <tr><th>Walkthrough</th><th>What you make</th></tr>
+  <tr><td>0 · Set up</td><td>Once, about 5 minutes: your brand profile, how <code>{slots}</code> put them on every flyer ("change it once, every flyer follows; no retyping, no typos"), and clicking a slot to copy it.</td></tr>
+  <tr><td>1 · Month flyer</td><td>A 4:5 Instagram post for four events: background photo (⇧-drag to keep its proportions), the artist name and the month at the top, a 3D shape, a list of the events with shapes between the rows tied together as a set, and a 3D model. Then export it, save it as a template and as a file, apply it to a blank flyer, and open the file (then delete the copy it makes).</td></tr>
+  <tr><td>2 · Month flyer as a Reel</td><td>Walkthrough 1's multi-event template turned into a 9:16 Reel: the 3D model moves, the texts appear one after another, all the dividers are animated at once through their set, and the photo comes alive. Pick the cover frame, export the MP4, save it as a new Reel template.</td></tr>
+  <tr><td>3 · Single-event flyer, reused</td><td>One event: background photo, two design elements, a 3D model, the artist name and the event name, and a QR code for the event link. Save the template, save it as a file and open it again, then reuse it for the next event with a new 3D model and movement.</td></tr>
+  <tr><td>4 · Printed flyer</td><td>A US Letter flyer (8.5 × 11 in): photo to the edges with optional bleed, the artist name, event, date and venue, and a QR code people scan from the paper. Export a PDF and print a test copy.</td></tr>
+</table>
+<p>Some steps point you to free sites for downloading a photo, a 3D model or a font, so you can practice adding your own. The built-in Library works just as well if you'd rather not.</p>
+<p>A small box with an arrow after a link (here, in the walkthroughs and in the Library) means it opens in a new browser tab.</p>
+<p class="muted">Walkthroughs change the open flyer. Undo brings the old one back, or save it first with File → Save this flyer as a file.</p>
+
+<h2 id="screen">The screen</h2>
+<div class="map">
+  <div class="top"><b>Top bar</b>: format, File, templates, undo, Add ▾, safe zones, Export, ?</div>
+  <div><b>Left</b>: Generate, Event details, Brand profiles</div>
+  <div><b>Center</b>: the flyer. Click to select, drag to move.</div>
+  <div><b>Right</b>: Library button, Layers list, then the selected layer's settings</div>
+  <div class="bar"><b>Play bar</b>: ▶, time, Length, Cover. Under it, the status line: flyer size and messages</div>
+</div>
+<p>The <b>Library</b> opens as a window over the left side, so the flyer stays in view. See <a href="#library">Library</a>.</p>
+
+<h2 id="topbar">Top bar</h2>
+<table>
+  <tr><th>Control</th><th>What it does</th></tr>
+  <tr><td>Format</td><td>Instagram Post 4:5 (1080×1350), Post 4:5 large (1350×1687), Instagram Post 3:4 (1080×1440), Instagram Reel 9:16 (1080×1920, animated), US Letter print (8.5×11 in at 300 dpi), or Custom size (type the width and height in pixels). Layers keep their place as a share of the flyer, so a design adapts to any format; check it afterwards.</td></tr>
+  <tr><td>Bleed 0.125"</td><td>In <b>Safe zones ▾</b>, print only. Adds the extra edge print shops trim off. Tick it when the shop asks for bleed.</td></tr>
+  <tr><td>File</td><td>Start a blank flyer · Save this flyer as a file (.flyer) · Open a .flyer file or backup · Back up my library (.zip) · Restore from a backup · when you last backed up · Manual. See <a href="#save">Saving</a>.</td></tr>
+  <tr><td>Template + Apply</td><td>Choose a built-in template or one of yours (under Mine) and click Apply. It replaces the layers and asks: use the template's event details (templates keep all their dates and own fields), or keep the ones on screen.</td></tr>
+  <tr><td>Templates</td><td>Save (<kbd>⌘S</kbd>) · Save as a new template… · which template you're working on · Save this flyer as a template file (.flyer)… · Open a template file… · Rename… and Delete the chosen template (yours only). See <a href="#templates">Templates</a>.</td></tr>
+  <tr><td>↶ Undo / ↷ Redo</td><td>Step back and forward through your changes (up to 100).</td></tr>
+  <tr><td>Add ▾</td><td>A menu of layers to add: <b>Text</b>, <b>Image</b> (empty until you put a picture in), <b>Shape</b>, <b>Background</b> (generated: nebula, stars, gradients), <b>Event list</b> (all the events as a list or calendar), <b>3D</b>, <b>QR code</b> (a code people scan with their phone to open the event link; see <a href="#s-qr">QR code</a>) and <b>Logo</b> (the brand profile's logo).</td></tr>
+  <tr><td>Safe zones ▾</td><td>Pick which dashed guides show (tick or untick each one; the browser remembers): the Reel safe area (keeps clear of the top 7 %, the bottom 11 % and a 14 % strip on the right where Instagram shows the name, caption and like and share buttons, and 6 % on the left), the profile grid's 3:4 crop and a 6 % margin on posts, and the trim and text margin on print. They never appear in exports.</td></tr>
+  <tr><td>Fast preview</td><td>Draws the preview at lower quality so slow computers keep up. Exports stay full quality.</td></tr>
+  <tr><td>Export…</td><td>Opens the proof list and the save options. While a video is being made it becomes <b>Stop (…%)</b>.</td></tr>
+  <tr><td>?</td><td>This manual and the walkthroughs.</td></tr>
+</table>
+<p>The flyer's size in pixels (for example "1080 × 1350 px") and short messages about what just happened (saved, exported, added) show in the thin <b>status line</b> under the play bar.</p>
+
+<h2 id="details">Event details</h2>
+<p>Type the facts once; every text on the flyer fills itself in. <b>Event series</b> sits above the date tabs and is shared by every date. Each date's fields: Date, Start time, End time, Venue, Address, Guests, Link, Notes, and any fields of your own. Put the ticket or info web address in <b>Link</b>: QR codes use it. Your artist name comes from the <a href="#brand">brand profile</a>.</p>
+<p><b>Guests</b> is a small table: <b>+ Guest</b> adds a row with Name, City, Genre and Time slot; <b>✕</b> removes it.</p>
+<p><b>My own fields</b> (bottom of the form): type a label such as "Ticket price" and click <b>+ Field</b>. It gets its own slot, here <code>{ticket-price}</code>, shown next to the box. Own fields belong to the flyer and are saved in its templates; <b>✕</b> removes one.</p>
+<p>Text layers show the details through <b>slots</b>: words in curly brackets. Type the detail once and every text that uses its slot follows: change it once, every flyer follows, with no retyping and no typos. <b>Click a slot</b> (in the list under the form, or in the table below) to copy it; a small <b>Copied</b> note appears, and <kbd>⌘V</kbd> pastes it into a text. If the browser doesn't allow copying, the slot is selected instead: press <kbd>⌘C</kbd>.</p>
+<p>The examples below use plain placeholders: Artist Name and Series Name.</p>
+<table>
+  <tr><th>Write</th><th>Shows</th></tr>
+  <tr><td><code>{artist}</code> <code>{series}</code></td><td>Artist Name (from the brand profile), Series Name</td></tr>
+  <tr><td><code>{date}</code> <code>{date_long}</code> <code>{date_short}</code></td><td>the date in three lengths</td></tr>
+  <tr><td><code>{weekday}</code> <code>{wd}</code></td><td>Friday, Fri</td></tr>
+  <tr><td><code>{day}</code> <code>{dayth}</code></td><td>12, 12th</td></tr>
+  <tr><td><code>{month}</code> <code>{mon}</code> <code>{year}</code></td><td>December, Dec, 2026</td></tr>
+  <tr><td><code>{start}</code> <code>{end}</code> <code>{time}</code></td><td>the times (time = start–end)</td></tr>
+  <tr><td><code>{guests}</code> <code>{guests_line}</code> <code>{guests_detail}</code></td><td>guest names one per line; names with commas; one line per guest with city, genre and time slot</td></tr>
+  <tr><td><code>{link}</code> <code>{link-qr}</code></td><td>the link as text; clicking <code>{link-qr}</code> in the list adds a QR code that opens it (or points the selected QR code at it)</td></tr>
+  <tr><td><code>{venue}</code> <code>{address}</code> <code>{notes}</code></td><td>the rest of the form</td></tr>
+</table>
+<p>Older flyers may still have <code>{presenter}</code>, <code>{episode}</code>, <code>{platforms}</code>, <code>{lineup}</code> or <code>{tickets}</code>: those fields are gone, so the texts show nothing there and <b>Proofread</b> flags them. Replace them with <code>{artist}</code>, <code>{guests}</code>, your own field, or plain words.</p>
+<h3>More than one date</h3>
+<p>The tabs above the form are the dates. <b>+ Date</b> opens a calendar: pick the day, and the new date starts empty, apart from the <b>Event series</b> (one for every date, above the tabs). <b>✕</b> removes the date shown. With two or more dates the flyer switches to a month layout: a template's month version, a regenerated design, or an added <b>Event list</b> layer. Text slots show the first date; the Event list shows them all.</p>
+<h3 id="brand">Brand profiles</h3>
+<p>Under the form (click <b>Brand profiles</b> to open it): what stays the same on every flyer. It is empty until you click <b>+ New profile</b>. Each box is kept in this browser as soon as you leave it. The profile picked under <b>Profile</b> is used on <b>every</b> flyer, so switching profiles changes the artist name on every flyer you open. <b>Walkthrough 0 · Set up</b> takes you through filling it in.</p>
+<table>
+  <tr><td>Profile, + Profile, Rename, Delete</td><td>Pick the profile in use (the list shows each profile's name); add one (it starts as a copy of the one shown); rename or delete the one shown. A designer can keep one profile per performer.</td></tr>
+  <tr><td>Artist name</td><td>The artist's name as it should appear on flyers (<code>{artist}</code>). Without a profile, <code>{artist}</code> stays empty.</td></tr>
+  <tr><td>Primary / secondary font and color</td><td>What <a href="#generate">Generate</a> and new text boxes use: primary for the title, secondary for the rest. "(generator picks)" leaves it to chance. Generate still swaps a color that wouldn't read on the background.</td></tr>
+  <tr><td>Use on this flyer</td><td>Restyles the flyer on screen: the title (or else the biggest text) gets the primary font and color, every other text the secondary. Undo goes back.</td></tr>
+  <tr><td>Logo</td><td>A <b>Logo picture</b> from your own pictures, or, without one, the artist name in the <b>Logo font</b> (‹ › and <b>Aa</b>, as everywhere). <b>Add ▾ → Logo</b> puts it on the flyer.</td></tr>
+</table>
+
+<h2 id="generate">Generate and Variations</h2>
+<p><strong>Generate</strong> makes a new on-brand design from your details. <strong>Variations</strong> shows six at once; click one to use it (Undo goes back).</p>
+<ul>
+  <li><b>Calm ↔ Wild</b>: how many effects, and how strong.</li>
+  <li><b>Clean ↔ Gritty</b>: grain, halftone and glitch.</li>
+  <li><b>Hero</b>: what the main picture is: Any, My photos, a 3D shape, or the generated chrome halo.</li>
+  <li><b>Keep when generating again</b>: tick what you like (title font, colors, hero, layout, Look) to hold it while the rest changes.</li>
+</ul>
+
+<h2 id="library">Library</h2>
+<p>Click <b>Library</b> at the top of the right-hand panel. The Library opens as a window over the left side, so you can still see the flyer. <b>✕</b> (or <kbd>Esc</kbd>) closes it. Buttons in a layer's settings open it too, on the right tab: an image's <b>Picture</b>, a 3D layer's <b>Model</b>, a QR code's <b>Logo</b>, a text's (or a brand profile's) <b>Aa</b>, and <b>Browse Looks and effects…</b>.</p>
+<p>The built-in items come with the app (and update with it). Your own items are kept in this browser and never touched by updates. Both show together: yours carry a <b>Mine</b> badge and a small <b>✕</b> that removes them from your library.</p>
+<table>
+  <tr><th>Tab</th><th>How to use it</th></tr>
+  <tr><td>Images</td><td>Built-in space photos (Webb and Hubble; their credit line must appear on the flyer, and the proof step reminds you) and your own pictures. Click one to add it as a new layer. To swap the picture of an image layer, use <b>change…</b> in its settings.</td></tr>
+  <tr><td>3D models</td><td>Built-in chrome hands and your own models, each with a small picture of the model (drawn when you first open the tab). Click one to add it as a 3D layer, or to swap it into the selected one.</td></tr>
+  <tr><td>Fonts</td><td>A gallery: each tile shows the artist name in that font, with the font's name underneath. Select one or more text layers (flat or 3D), then click a font; try as many as you like (Undo goes back).</td></tr>
+  <tr><td>Looks &amp; effects</td><td>Click a Look or an effect to add it to the selected layer, or to the whole flyer when nothing is selected. See <a href="#effects">Effects</a>.</td></tr>
+</table>
+<ul>
+  <li><b>Search…</b> narrows the tab you're on by name.</li>
+  <li>The menu next to it shows <b>Built-in + mine</b>, <b>Mine only</b> or <b>Built-in only</b>.</li>
+  <li><b>Add files…</b> adds your own images, fonts or 3D models (STL, GLB, OBJ, PLY, DRC). You can also drop files anywhere on the window.</li>
+  <li><b>Get more…</b> at the bottom of the Images, 3D models and Fonts tabs lists trusted free sites. See <a href="#downloads">Getting more</a>.</li>
+</ul>
+
+<h2 id="canvas">The flyer (canvas)</h2>
+<ul>
+  <li><b>Click</b> a layer to select it (the front one under the pointer). To reach one underneath, click it in the Layers list. <b>⇧-click</b> (or <b>⌘-click</b>) more layers to select several at once.</li>
+  <li><b>Drag</b> to move. <b>Drag a corner</b> to resize; hold <kbd>⇧</kbd> while dragging a corner to keep the proportions (on a text the letters grow too; pictures and QR codes always keep them). <b>Drag the top handle</b> to turn.</li>
+  <li><b>Smart guides</b>: while you drag, a layer snaps to the flyer's center and edges and to the edges and centers of other layers, and pink lines show what it lined up with. Hold <kbd>⌘</kbd> while dragging to place it freely.</li>
+  <li><b>Arrow keys</b> move the selection 1 pixel of the finished flyer; <kbd>⇧</kbd>+arrow moves 10. Layers that aren't Movable stay put.</li>
+  <li><b>Several layers selected</b>: one box goes round all of them. Drag inside it to move them together; drag one of its four corners to resize them together (texts grow with it; <kbd>⇧</kbd> keeps the proportions).</li>
+  <li><b>Double-click</b> a text to jump to its text box.</li>
+  <li><b>Drop files</b> anywhere on the window: images, fonts (TTF, OTF, WOFF), 3D models (STL, GLB, GLTF, OBJ, PLY, DRC), or .flyer and backup files. Pictures, fonts and models are added to your Library; a picture or model also lands on the flyer, and a model dropped while a 3D layer is selected replaces that layer's model.</li>
+</ul>
+
+<h2 id="layers">Layers list</h2>
+<p>Every piece of the flyer is a layer. The top of the list is the front of the flyer. Click a row to select it, and click the <b>eye</b> to hide or show it. The symbol at the left tells the type: T text, ▣ image, ◆ shape, ▦ background, ⬢ 3D, ☰ event list, ▩ QR code.</p>
+<p><b>Rename a layer</b>: double-click its name in the list, type, then <kbd>Enter</kbd> to keep it or <kbd>Esc</kbd> to cancel.</p>
+<h3>Several layers at once</h3>
+<ul>
+  <li><b>⇧-click</b> (or <b>⌘-click</b>) rows in the list, or layers on the flyer, to add them to the selection; click one again to take it out. <kbd>⌘A</kbd> selects every movable layer.</li>
+  <li>The settings say <b>N layers selected</b>, and every change applies to all of them. Layers of the same kind (say, all texts) get all their settings; a mix of kinds gets the ones they share: opacity, rotation, turn, blend, movable, motion and adding effects.</li>
+  <li><b>Select all N text layers</b> (or images, shapes…) in the settings picks every layer of that kind.</li>
+  <li>Drag any selected layer to move them all; arrow keys nudge them all; <b>↑ ↓ ⧉ ✕</b> act on all of them.</li>
+  <li><b>Just one</b> goes back to a single layer.</li>
+</ul>
+<h3 id="sets">Sets</h3>
+<p>A set ties layers together under a name and a color dot, so one click selects them all again: divider lines, a logo made of several texts, everything that should move together in a Reel.</p>
+<ul>
+  <li>Select the layers, then in the settings open <b>Make a set…</b>, type a name, pick a color dot and click <b>Make set</b>.</li>
+  <li>The dot shows next to each of its layers in the Layers list, and the set gets a chip above the list. Click the chip or any dot to select the whole set.</li>
+  <li>With the whole set selected you can rename it, change its color, or <b>Take the set apart</b> (the layers stay).</li>
+  <li>A single layer's settings say which set it's in, with <b>Select the whole set</b> and <b>Take out</b>.</li>
+  <li>Sets don't change the order of layers, and they're saved in templates and .flyer files.</li>
+</ul>
+
+<h2 id="settings">Layer settings</h2>
+<p>Select a layer and its settings appear under the Layers list. Every layer has:</p>
+<table>
+  <tr><td>Title</td><td>The layer's name (double-click it in the Layers list to rename it) and, if it's in one, its <a href="#sets">set</a>.</td></tr>
+  <tr><td>↑ / ↓</td><td>Bring forward / send back one place.</td></tr>
+  <tr><td>⧉ / ✕</td><td>Duplicate (<kbd>⌘D</kbd>) / delete (<kbd>Delete</kbd>).</td></tr>
+  <tr><td>Movable</td><td>Untick to lock the layer so clicks and drags on the flyer leave it alone.</td></tr>
+  <tr><td>Blend</td><td>How it mixes with what's behind: normal, multiply (darkens), screen (lightens), add (glows), overlay, soft-light, difference, lighten, darken.</td></tr>
+  <tr><td>Opacity, Rotation</td><td>See-through amount; turn in degrees.</td></tr>
+  <tr><td>Turn</td><td>Buttons <b>0° 90° 180° 270°</b> under Rotation: stand the layer on its side or upside down in one click.</td></tr>
+</table>
+<p>Then the layer's own settings, then <a href="#motion">Motion (Reels)</a>, then <a href="#effects">Effects and Looks</a>.</p>
+<p><b>Colors</b>: hover over a color box and a pipette button appears beside it to pick a color. In Chrome and Edge it picks from anywhere on the screen; in other browsers (Safari and others) click a spot on the flyer to take its color (<kbd>Esc</kbd> cancels).</p>
+<p><b>Sliders</b>: every slider has a small number box next to it. Type an exact value there if dragging is fiddly. The <b>∿</b> button next to a slider makes that setting move in a Reel: see <a href="#animate">Animate any setting</a>.</p>
+
+<h3 id="s-text">Text</h3>
+<table>
+  <tr><td>Text</td><td>What it says. Slots like <code>{date}</code> fill from the event. Return makes a new line.</td></tr>
+  <tr><td>Font, Weight</td><td>Typeface and thickness (weights the font has). <b>‹</b> and <b>›</b> step to the previous or next font, and the flyer changes at once, so you can flick through quickly. <b>Aa</b> opens the Library's Fonts tab with previews. The font list is in A–Z order. The same font control is on event lists, 3D text and brand profiles. A <b>⚠</b> under Font means the font lacks some letters in this text (they would show in a stand-in font that another computer may not have): pick a font that has them.</td></tr>
+  <tr><td>Case</td><td>As typed, UPPER or lower.</td></tr>
+  <tr><td>Fit</td><td>Shrink to box (gets smaller to fit), Fill box width (stretches to the box width), Fixed size (uses Size).</td></tr>
+  <tr><td>Size</td><td>Letter size, as a share of the flyer height.</td></tr>
+  <tr><td>Align, Vertical</td><td>Left/center/right; top/middle/bottom inside the box.</td></tr>
+  <tr><td>Tracking, Stretch, Line height</td><td>Space between letters; letter width; space between lines.</td></tr>
+  <tr><td>Direction: Curve</td><td>Bends the text round a circle, from −1 to 1. To the right it arches up like a rainbow; to the left it bends down like a smile; all the way wraps a full circle. To tilt words onto a screen or wrap them round a planet, use <a href="#s-surface">Place on surface</a>.</td></tr>
+  <tr><td>Direction: Stack letters vertically</td><td>One letter under the other.</td></tr>
+  <tr><td>Fill, Color</td><td>Untick Fill for outline-only letters.</td></tr>
+  <tr><td>Color blend</td><td>One color, <b>Blend in a line</b> or <b>Blend from the middle</b>: the letters run from the Color to a <b>Second color</b> (tick <b>Third color</b> for three). <b>Blend angle</b>: 0 runs left to right, 90 top to bottom. The same control is on shapes and QR codes.</td></tr>
+  <tr><td>Outline</td><td>Width and color; <b>Double line</b> adds an inline.</td></tr>
+  <tr><td>Shadow and glow</td><td>Drop shadow; Glow size and color.</td></tr>
+  <tr><td>Echo</td><td>Copies of the text stepping away behind it. <b>Copies</b> (1–12), <b>Spacing →</b> and <b>Spacing ↓</b> (the step between copies; below 0 goes left or up), <b>Line width</b>, <b>Solid copies</b> (filled instead of outlines). <b>Colors</b>: One color, <b>Fade to a second color</b> (the last copy gets it), or <b>Shift the hue</b> (each copy a step further round the color wheel). <b>Fade away</b> makes far copies see-through. All of it can move in Reels with ∿.</td></tr>
+</table>
+
+<h3 id="s-events">Event list</h3>
+<table>
+  <tr><td>Layout</td><td>List (rows) or Calendar grid (good for Letter).</td></tr>
+  <tr><td>Each row</td><td>Slots for one row; <code>|</code> splits columns, and empty columns drop out. Example: <code>{weekday}|{day}|{venue}|{time}</code>. The first column uses the Accent color; with 3 or more columns, the last one does too.</td></tr>
+  <tr><td>Each event in its day</td><td>(Grid) slots for each calendar cell, one line each.</td></tr>
+  <tr><td>Columns</td><td>Auto (two past 8 events), One or Two. Grid: <b>Weeks start on Monday</b>.</td></tr>
+  <tr><td>Font, Weight, Case, Max size, Tracking, Row spacing</td><td>Type settings for every row. The font has <b>‹ ›</b> and <b>Aa</b>, as for text.</td></tr>
+  <tr><td>Text color, Accent (dates)</td><td>Two colors.</td></tr>
+  <tr><td>Lines between rows, Shadow</td><td>Thin rules; a shadow for busy backgrounds.</td></tr>
+</table>
+<p>New event lists start without lines between rows (each row is <code>{wd} {day}|{venue}|{start}</code>). Tick <b>Lines between rows</b> if you want them, or add a slot such as <code>{series}</code> to the row. For lines of your own, draw thin rectangles with Shape (Walkthrough 1 does this).</p>
+
+<h3 id="s-image">Image</h3>
+<p><b>Picture</b> shows which picture is in the layer; click its <b>… change…</b> button to choose another in the Library. You can also drop a picture file on the flyer. <b>Size</b> makes the picture bigger or smaller and keeps its shape (handy when a turned picture's handles are off the flyer). <b>Fit</b>: Fill (crop), Whole image (new pictures start this way) or Stretch. <b>Zoom</b>, <b>Focus ←→</b> and <b>Focus ↑↓</b> choose which part shows; Focus moves the way you see it on the flyer, also on a turned picture, and only where the picture is bigger than its frame (Zoom in to move it both ways). <b>Mirror</b> flips it left to right as seen on the flyer. For a background photo, drag the corners to the flyer's corners and send it to the back.</p>
+
+<h3 id="s-shape">Shape</h3>
+<p><b>Shape</b>: Rectangle, Ellipse, Ring, Line or Sparkle. <b>Fill</b> (or No fill) with an optional <b>Color blend</b> (as for text), <b>Stroke</b> and <b>Stroke width</b>, <b>Corner radius</b>, <b>Ring thickness</b>, and <b>Glow</b>. Shapes make good design elements: frames, rings behind a 3D model, sparkles, and dividers (a rectangle dragged into a thin line).</p>
+
+<h3 id="s-background">Background</h3>
+<p>A generated backdrop that fills the flyer. <b>Kind</b>: Starfield + glints, Nebula, Grainy aura gradient, Linear gradient or Solid color, each with its own colors and sliders. <b>Move</b> and <b>Size</b> (and their ∿) carry the stars and clouds with the layer, so a sky can slowly zoom and slide in a Reel; resizing the box itself doesn't stretch the stars.</p>
+
+<h3 id="s-3d">3D</h3>
+<h4>Object</h4>
+<p><b>Show</b>: a built-in <b>Shape</b> (sphere, arc, ring, torus knot, capsule, icosahedron, crystal, noise blob, twisted ribbon, helix, liquid metal), a <b>Model file</b> (the built-in hands, or your own STL/GLB/OBJ/PLY/DRC: click the <b>Model … change…</b> button to pick one in the Library, or drop a file on the flyer), or <b>3D text</b>: slots work here too (<code>{year}</code>), with the same <b>Font</b> control as flat text (‹ › and <b>Aa</b>), <b>Weight</b>, <b>Depth</b>, <b>Bevel</b>, <b>Tracking</b> and <b>Curve</b> (right arches it up, left bends it down, as on flat text).</p>
+<h4>Look</h4>
+<p>Chrome, Iridescent chrome, Matcap (flyer colors), Toon chrome bands, Hologram, X-ray, Wireframe glow, Point cloud (LiDAR) or, for a model file, <b>Original colors</b>. <b>Tint</b> colors it. Shiny looks have <b>Reflections</b> (Neon strips in the flyer colors, White studio, Horizon, or a built-in light map) and <b>Roughness</b>. <b>Brightness</b> for all.</p>
+<p><b>Original colors</b> shows a model file as it really looks: its own colors, textures (pictures painted on the surface) and materials, lit like a photo studio (<b>Light</b> picks the studio, neon strips, horizon or a light map). Best for textured GLB/glTF scans, for example a download from 3d.si.edu. Files that keep only the shape (STL, most OBJ, the built-in hands) are shown in plain clay, with a note saying so. Files of tens of MB take a few seconds to load; files with compressed KTX2 textures or meshopt compression can't be shown this way yet.</p>
+<h4>Pose</h4>
+<p><b>Turn ←→</b>, <b>Tilt ↑↓</b>, <b>Roll</b>, <b>Spin on its axis</b> (turns the model round its own up axis, so a tilted planet keeps its tilt), <b>Mirror</b> (a right hand becomes a left hand) and <b>Zoom</b>. Drag and resize the layer on the flyer as usual. To spin, bob or sway it in a Reel, use <b>Spin on its axis</b>, <b>Turntable</b> (turns it like a record player), <b>Float</b> or <b>Sway</b> under <a href="#motion">Motion (Reels) → Add a motion</a>, or ∿ next to a slider. (Older flyers' Turntable and Float settings are turned into these automatically.)</p>
+<h4>Light overlays</h4>
+<p>For shiny looks: <b>Structured light</b> (projected stripes, with count, width, angle, projector side, drift and strength), <b>Laser slice</b> (a glowing line with height, angle, width, sweep speed, color, and optionally cutting away above it) and <b>Contour lines</b>.</p>
+
+<h3 id="s-qr">QR code</h3>
+<p>Add one with <b>Add ▾ → QR code</b>. People scan it with their phone camera to open your link. It uses the first date's <b>Link</b>, or the first date that has one; an address typed without <code>https://</code> gets it added in the code so phones offer to open it.</p>
+<table>
+  <tr><td>Link or text</td><td>What the code opens. It starts as <code>{link}</code>, which fills in from <b>Event details → Link</b>; you can also type any address. The <b>Opens:</b> line underneath shows exactly what a phone will get.</td></tr>
+  <tr><td>⚠ warnings</td><td>Appear when the code is empty, the address is too long, the colors are too close, there's no background behind it, or there's no margin round it. Fix them, or phones may not read the code.</td></tr>
+  <tr><td>Style</td><td><b>Dots</b>: Squares, Liquid (joined), Dots, Diamonds, Bars or Pixels. <b>Corners</b> (the three big squares): Square, Rounded, Circle or Leaf. <b>Color</b>, and a <b>Color blend</b> (in a line at any angle, or from the middle; two or three colors), the same control as on text. Keep the colors dark on a light background so it still scans. <b>Own color for the corners</b> picks a separate corner color.</td></tr>
+  <tr><td>Background</td><td>On or off, its color, <b>Round corners</b> and <b>Margin</b> (the quiet space round the code).</td></tr>
+  <tr><td>Logo in the middle</td><td><b>Choose a picture…</b> opens the Library; <b>Logo size</b> sets how big it is. With a logo the code uses its sturdiest setting so it still scans. Without one, <b>Sturdiness</b> chooses how much damage the code can survive (sturdier codes have more dots).</td></tr>
+</table>
+<div class="note"><strong>Always test-scan the code with your phone before printing or posting</strong>, from the exported file, at about the size people will see it. On paper, make it at least about 1 inch (2.5 cm) wide.</div>
+
+<h3 id="s-surface">Place on surface (tilted screens, planets)</h3>
+<p>Every layer except a background has <b>Place on surface</b>, near the bottom of its settings. The layer is drawn as usual, effects included, and then laid onto a surface:</p>
+<table>
+  <tr><td>Off</td><td>Drawn flat, as always.</td></tr>
+  <tr><td>Flat (four corner pins)</td><td>Four round green pins appear on the flyer. Drag each to a corner of the surface (a screen, a sign, a wall seen at an angle): the layer stretches in true perspective, scanlines and glow too. The layer's own box stays where it was and still decides what is drawn, so <b>Move and Size</b> slide the words along the surface. <b>Pins back to the box</b> makes it flat again. Each pin's ←→ and ↑↓ also have sliders (with ∿, so a surface can move in a Reel).</td></tr>
+  <tr><td>Round a ball (sphere)</td><td>The layer is wrapped round a ball like words painted on a planet. Drag the ball's middle and its edge dot on the flyer, or use <b>Ball ←→</b>, <b>Ball ↑↓</b> and <b>Ball size</b>. <b>Turn</b> spins the ball (∿ next to Turn sends the words round it), <b>Tilt</b> tips its top towards you, <b>Lean</b> turns it to match a tilted planet. <b>Ride on</b> picks a 3D layer: the ball then moves, grows and turns with it, so the words stay painted on the planet as it flies in and spins (with Spin on its axis they come round from behind).</td></tr>
+</table>
+<p>The Deep Space Console Reel uses both: the console texts and the green screen glass are pinned to the tilted screen, and the venue, address and cover charge are wrapped round Saturn and ride on it. <b>Curve</b> on a text still bends it flat on the flyer, as before.</p>
+
+<h3 id="s-flyer">Nothing selected (whole flyer)</h3>
+<p>Click an empty spot on the flyer to select nothing and see the flyer's own settings: <b>Background</b> color, the five <b>Flyer colors</b> (dark, main, accent, hot, light) that Looks, 3D reflections and new layers take their colors from, and <b>Whole-flyer effects</b>, which apply on top of everything.</p>
+
+<h2 id="motion">Motion (Reels)</h2>
+<p>Every layer can move in a Reel. Press ▶ under the flyer to watch.</p>
+<table>
+  <tr><td>Reveal</td><td>How the layer appears: Fade in, Rise, Zoom, Typewriter (text, event lists and 3D text spell out), Flicker, Glitch (text scrambles and settles), Wipe.</td></tr>
+  <tr><td>Starts at (s), Takes (s)</td><td>When the reveal begins and how long it lasts. Stagger layers so they come in one after another.</td></tr>
+  <tr><td>Hide again at the end</td><td>Plays the reveal backwards before the loop restarts, so the Reel loops smoothly.</td></tr>
+  <tr><td>Add a motion</td><td>Ready-made movement that keeps going: <b>Spin (flat)</b>, <b>Sway</b>, <b>Pulse</b> (grows and shrinks), <b>Float</b> (bobs up and down), <b>Drift</b> (wanders in a loop), <b>Breathe</b> (fades softly in and out), <b>Flicker</b> (blinks like faulty neon) and, for 3D, <b>Spin on its axis</b> and <b>Turntable</b>. Each motion you add shows as a small card with its own <b>Strength (%)</b>, <b>Times per loop</b> and <b>The other way</b>; ✕ takes it off. Motions add on top of any ∿ settings, so a Sway and a Rotation ∿ both count. Several motions can be on at once.</td></tr>
+  <tr><td>Move ←→, Move ↑↓, Size</td><td>Shift and scale the layer as it is shown. They are there to be animated: leave them at 0 and 100% and click ∿. Size is in %; you can type up to 1000%.</td></tr>
+  <tr><td>↺ Reset all motion</td><td>Stops every animation on the layer (or the selected layers): motions, ∿ settings, reveal, Move and Size, and animated effect settings. ⌘Z brings it back.</td></tr>
+</table>
+<h3 id="animate">Animate any setting (∿)</h3>
+<p>Next to every slider and color (in a layer's settings, a 3D layer's settings, every effect card and a Look's sliders) is a <b>∿</b> button. Click it and settings open underneath. Choose under <b>Animate</b>:</p>
+<table>
+  <tr><td>Not animated</td><td>The setting stays where the slider is.</td></tr>
+  <tr><td>Swing back and forth</td><td>Moves either side of the slider's value and back. <b>How far (%)</b> sets the size of the swing; <b>Times per loop</b> how often; tick <b>The other way</b> to start the other way. Angles (Rotation, Turn, Blend angle) swing both ways; other settings stay inside the slider's range, so at an edge (say Opacity at 1) the swing moves away from the edge. Good for a pulsing glow or a gentle sway.</td></tr>
+  <tr><td>Keep going</td><td>Moves steadily one way all through the loop, then starts over seamlessly. <b>Times per loop</b> sets how often; tick <b>The other way</b> to reverse it. On <b>Rotation</b> this means full spins.</td></tr>
+  <tr><td>Go from A to B</td><td>Moves from <b>From</b> to <b>To</b> once: <b>Starts at (s)</b> is when it begins, <b>Takes (s)</b> how long it lasts, <b>Speed</b> how it speeds up and slows down (Smooth start and end; Fast start, slow end; Slow start, fast end; Steady speed). Tick <b>Go back before the loop ends</b> so it returns and the Reel loops smoothly. Good for a fade in (Opacity from 0 to 1) or a slow zoom.</td></tr>
+  <tr><td>Flicker at random</td><td>Rests at the slider's value and now and then jumps away by <b>How far</b>. <b>How often</b> sets how busy it is; <b>The other way</b> jumps the other way.</td></tr>
+</table>
+<p><b>Numbers.</b> Every slider has a box beside it: type a number there for decimals, or to go past the slider's ends (Times per loop up to 10,000, Size up to 1000%). Shares such as Opacity and How far are in %. Nothing stops you, but notes appear under the setting: <i>Won't loop cleanly</i> (a count that isn't whole jumps when the Reel restarts), <i>Faster than the video can show</i> (more swings a second than half the frame rate; choose <b>60 fps</b> next to Length to show twice as much), and a <b>seizure warning</b> when something flashes more than 3 times a second.</p>
+<p>For a <b>color</b> the choices are <b>Shift the hue round</b> (round the color wheel and back), <b>Swing to another color</b> and back, or <b>Go from A to B</b>.</p>
+<p>The <b>∿</b> turns orange when a setting is animated. Click it again to change or stop it; <b>↺</b> next to Animate resets that one setting. Press ▶ under the flyer to watch. With several layers selected, ∿ animates them all.</p>
+
+<h2 id="effects">Effects and Looks</h2>
+<p>A <b>Look</b> is a ready-made set of effects with three sliders: <b>Intensity</b>, <b>Color</b> and <b>Motion</b>. The four Looks: <b>Zebra Signal</b> (black-and-white stripes, jitter), <b>Chrome Cosmos</b> (liquid chrome, glow, glints), <b>Ultraviolet Glitch</b> (violet glitch and scanlines) and <b>Riso Heat</b> (two-color print, halftone dots and grain). <b>Advanced</b> turns a Look into its separate effects so you can change every setting.</p>
+<p>Add effects from <b>Library → Looks &amp; effects</b>, from <b>+ Add effect or Look…</b> at the bottom of the layer's settings, or with <b>Browse Looks and effects…</b> next to it. Each one is a card: tick box (on/off), <b>↑</b> (move earlier; effects run top to bottom), <b>✕</b> (remove), and its sliders. Click <b>∿</b> next to any slider to make it move in a Reel (see <a href="#animate">Animate any setting</a>).</p>
+<p class="muted">Flyers made before ∿ existed may show a note such as "Amount swings (older setting)". It keeps working; <b>Stop it</b> turns it off, and you can use ∿ instead.</p>
+<table>
+  <tr><th>Effect</th><th>Kind</th><th>What it does</th></tr>
+  <tr><td>Glow / bloom</td><td>Light</td><td>Bright parts glow.</td></tr>
+  <tr><td>Star glints</td><td>Light</td><td>Cross-shaped sparkles on the brightest spots.</td></tr>
+  <tr><td>Gradient map / duotone</td><td>Color</td><td>Recolors shadows, mids and highlights.</td></tr>
+  <tr><td>Liquid chrome</td><td>Color</td><td>Turns the layer into reflective chrome.</td></tr>
+  <tr><td>Adjust</td><td>Color</td><td>Brightness, contrast, saturation.</td></tr>
+  <tr><td>Structured-light stripes</td><td>Signal</td><td>Stripes that bend with the light.</td></tr>
+  <tr><td>Laser scan line</td><td>Signal</td><td>A glowing line with an afterglow.</td></tr>
+  <tr><td>RGB split</td><td>Signal</td><td>Color fringes.</td></tr>
+  <tr><td>Scanlines / CRT</td><td>Signal</td><td>Old-TV lines, vignette and phosphor glow.</td></tr>
+  <tr><td>Glitch slices</td><td>Signal</td><td>Shifted bands with color split.</td></tr>
+  <tr><td>Interlace jitter</td><td>Signal</td><td>Lines jump sideways.</td></tr>
+  <tr><td>Halftone</td><td>Print</td><td>Printed dots.</td></tr>
+  <tr><td>Film grain</td><td>Print</td><td>Grain.</td></tr>
+  <tr><td>Liquid warp</td><td>Distort</td><td>Wavy distortion.</td></tr>
+  <tr><td>Mirror / kaleidoscope</td><td>Distort</td><td>Mirror left→right, top→bottom, or kaleidoscope.</td></tr>
+  <tr><td>Highlight shimmer</td><td>Image-aware</td><td>Mid-tones ripple and sparkle like light on water.</td></tr>
+  <tr><td>Edge LEDs</td><td>Image-aware</td><td>Rows of little lights along edges, with pulses running outwards.</td></tr>
+  <tr><td>Line grow</td><td>Image-aware</td><td>Dark lines light up, growing from a point you choose.</td></tr>
+  <tr><td>Region fill grow</td><td>Image-aware</td><td>Color floods through the light (or dark) areas.</td></tr>
+  <tr><td>Neon edge trace</td><td>Image-aware</td><td>Neon outlines with a bright head sweeping round.</td></tr>
+  <tr><td>Paper cut-out</td><td>Paper</td><td>A solid border around the layer's shape, like a sticker cut from paper. Works on text, pictures with a see-through background, shapes and the 3D model (it follows the model as you see it, also while it turns). <b>Rough edge</b> 0 is a clean machine or laser cut; towards 1 it looks cut by hand with scissors. <b>Wobble length</b> sets how long the hand-cut swells and dips are.</td></tr>
+</table>
+<p>Image-aware effects read the picture itself, so they work best on photos. Their <b>Cycles</b> sets how many times they loop in a Reel (0 keeps them still); in a still picture, grow effects show fully grown.</p>
+
+<h2 id="reels">Reels and the play bar</h2>
+<p>Under the flyer: <b>▶</b> plays and pauses (or press the space bar), the slider scrubs through time, <b>Length</b> sets the loop (6 to 90 seconds; 15 is the default), <b>Frame rate</b> is 30 or 60 frames a second (60 shows fast flicker and strobes; the MP4 takes about twice as long), and <b>Cover = this frame</b> makes the frame shown the still Instagram uses in your grid (otherwise it's picked just after the last reveal). Still exports save the frame shown.</p>
+
+<h2 id="export">Export</h2>
+<p><strong>Export…</strong> first shows a <b>Proofread</b> list: every text on the flyer as it will print, with typos, empty details, misspelled names ("Seires Name" for "Series Name"), doubled words, past dates, two events on one day, letters a font can't show, and missing photo credits flagged. Underlined words come from the browser's spell-checker. Fix what matters, check the <b>File name</b>, then click <strong>Export</strong>.</p>
+<ul>
+  <li><b>File name</b>: suggested from the series and date (for example <code>series-name-2026-12-05</code>; a month flyer gets the month). Type your own if you like; the ending (.png, .jpg, .pdf or .mp4) is added for you. An MP4's cover is saved as <code>…-cover.png</code>.</li>
+  <li><b>Where files go</b>: your browser's download folder. To pick the folder each time: in Chrome, Settings → Downloads → "Ask where to save each file"; in Safari, Settings → General → "File download location: Ask for each download".</li>
+</ul>
+<table>
+  <tr><td>MP4 video</td><td>Reels: the whole loop at the <b>Frame rate</b> chosen under the flyer (30 fps, or 60 fps for fast flicker and strobes: about twice as long to make; Instagram may play it at 30) (H.264), plus the cover as a PNG if <b>Also save the cover image</b> is ticked. Takes a minute or more on an older Mac; the Export button shows Stop (…%).</td></tr>
+  <tr><td>PNG / JPEG</td><td>The frame shown, at the format's size. <b>2× size</b> doubles it.</td></tr>
+  <tr><td>PDF</td><td>Print, at 300 dpi. With Bleed on, <b>Crop marks</b> shows where to trim.</td></tr>
+</table>
+<p><b>Printing</b>: print the PDF at <b>Actual size</b> (100 %), not "Fit to page". Paper prints darker than a screen shows, so print a test copy, and scan the QR code from the paper. Walkthrough 4 goes through a printed flyer step by step.</p>
+<p>Music isn't included: add it in Instagram when you post.</p>
+
+<h2 id="templates">Templates</h2>
+<p>A template keeps a design (layers, sets, effects, motion, colors) without the event details. Templates work like documents in a word processor; the Templates menu names the one you're working on.</p>
+<ul>
+  <li><b>Save</b> (<kbd>⌘S</kbd>, even while typing) updates the template you're working on. The first Save of a flyer from a built-in template, or of a blank one, asks for a name and makes your own copy under <b>Template → Mine</b>.</li>
+  <li><b>Save as a new template…</b> makes a copy under a new name, and the one you started from stays as it was. A name already in use asks <b>Replace it?</b>; No lets you pick another name.</li>
+  <li>A flyer with several events saves its month layout too. A Reel saves as a Reel template and opens as 9:16.</li>
+  <li><b>Save this flyer as a template file (.flyer)…</b> saves what's on screen now as a file, with your own pictures, fonts and 3D files packed inside: to move it to another computer, share it, or keep a backup. You type the file name.</li>
+  <li><b>Open a template file…</b> (or drop the file anywhere on the window) adds it under <b>Template → Mine</b> and chooses it; click <b>Apply</b> to use it. If you already have one with that name, it asks <b>Replace it?</b>; Cancel keeps both (the new one gets "(2)").</li>
+  <li><b>Rename…</b> and <b>Delete</b> act on the template chosen in the Template list (yours only; flyers made from it stay). After deleting the one you're working on, the next Save asks for a name.</li>
+</ul>
+<p>To reuse a design for the next event: Apply the template (it asks whether to use the template's event details or keep the ones on screen), change the date in Event details, and export.</p>
+
+<h2 id="save">Saving, moving and backups</h2>
+<ul>
+  <li><b>File → Start a blank flyer</b> clears every layer and keeps the first event's details. Undo brings the old flyer back.</li>
+  <li><b>File → Save this flyer as a file</b> makes one <code>.flyer</code> file holding the design and the pictures, fonts and 3D files it uses. You type the file name. <b>File → Open</b> (or dropping it anywhere on the window) brings it back, on any computer.</li>
+  <li><b>File → Back up my library</b> makes a <code>.zip</code> with all your own pictures, fonts and 3D models, your templates, your brand profiles and the open flyer.</li>
+  <li><b>File → Restore from a backup</b> adds it back. Nothing you have now is deleted; it asks before replacing the brand profiles or the open flyer.</li>
+</ul>
+
+<h2 id="downloads">Getting more fonts, photos and 3D</h2>
+<p><b>Get more…</b> at the bottom of the Library's Images, 3D models and Fonts tabs lists trusted free sites with their licenses. The walkthroughs use one from each:</p>
+<table>
+  <tr><td>Photos</td><td><a href="https://images.nasa.gov/" target="_blank" rel="noopener" title="Opens in a new tab">NASA Image and Video Library</a>: public domain. Search, open a picture, Download, pick the largest JPG.</td></tr>
+  <tr><td>3D models</td><td><a href="https://science.nasa.gov/3d-resources/" target="_blank" rel="noopener" title="Opens in a new tab">NASA 3D Resources</a>: free to use. Tick <b>glb</b> under Asset format; small files (under ~20 MB) are quickest.</td></tr>
+  <tr><td>Fonts</td><td><a href="https://fonts.google.com/" target="_blank" rel="noopener" title="Opens in a new tab">Google Fonts</a>: mostly Open Font License. Get font → Download all, unzip, then use the .ttf file.</td></tr>
+</table>
+<div class="note"><strong>Fonts come in a .zip.</strong> Take the font out first: on a Mac, double-click the .zip; on Windows, right-click it → <b>Extract All…</b>. Then drop the <b>.ttf</b> or <b>.otf</b> file in. In Firefox on Windows this step is needed: a font dragged straight out of the .zip window doesn't arrive.</div>
+<p>Then drop the downloaded file anywhere on the window. Either way it joins your library with a <b>Mine</b> badge, ready for next time (a picture or model dropped on the flyer also goes straight onto it). If a license asks for credit (CC BY), put the credit line on the flyer or in the caption. Skip anything marked NC (non-commercial), ND (no changes) or editorial only. Credits for the built-in fonts and pictures: <a href="library/CREDITS.md">CREDITS.md</a>.</p>
+
+<h2 id="keys">Keyboard shortcuts</h2>
+<table>
+  <tr><td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td><td>Undo / redo</td></tr>
+  <tr><td><kbd>Space</kbd></td><td>Play / pause the Reel</td></tr>
+  <tr><td><kbd>⇧</kbd>-click or <kbd>⌘</kbd>-click</td><td>Add a layer to the selection (or take it out), in the Layers list or on the flyer</td></tr>
+  <tr><td><kbd>⌘A</kbd></td><td>Select every movable layer</td></tr>
+  <tr><td><kbd>⌘D</kbd></td><td>Duplicate the selected layers</td></tr>
+  <tr><td><kbd>Delete</kbd></td><td>Delete the selected layers</td></tr>
+  <tr><td><kbd>⌘S</kbd></td><td>Save the template you're working on (asks a name the first time)</td></tr>
+  <tr><td>Arrow keys</td><td>Nudge the selected layers one pixel (<kbd>⇧</kbd>: ten)</td></tr>
+  <tr><td><kbd>⌘</kbd> while dragging</td><td>Move freely (no snapping to the pink guides)</td></tr>
+  <tr><td><kbd>⇧</kbd> while dragging a corner</td><td>Keep the proportions</td></tr>
+  <tr><td>Double-click a name in the Layers list</td><td>Rename the layer (<kbd>Enter</kbd> keeps, <kbd>Esc</kbd> cancels)</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Close the Library window; otherwise minimize the walkthrough card</td></tr>
+</table>
+
+<h2 id="trouble">If something goes wrong</h2>
+<ul>
+  <li><strong>The flyer is slow or jumpy:</strong> tick <em>Fast preview</em> at the top. Exports stay full quality.</li>
+  <li><strong>MP4 export says it isn't supported:</strong> the browser has no video encoder for that size. Try the latest Chrome; the cover PNG still works.</li>
+  <li><strong>A picture stays on "Loading image…":</strong> it was in another browser's library. Drop the picture in again, or open the <code>.flyer</code> file or a backup.</li>
+  <li><strong>A 3D model takes long to appear:</strong> big files (over ~20 MB) are slow on older Macs. Pick a smaller one.</li>
+  <li><strong>The walkthrough card disappeared:</strong> it's tucked into the <b>Walkthrough · Step N of M</b> button in the bottom-right corner. Click it to open the card again.</li>
+  <li><strong>A walkthrough step points at something you can't see:</strong> check the right layer is selected (the step usually says which), or scroll the settings on the right. You can always click <b>Next →</b> to move on.</li>
+  <li><strong>A QR code won't scan:</strong> fix any ⚠ warning under its settings, give it a plain background and some margin, and make it bigger.</li>
+  <li><strong>A ⚠ says the font lacks some letters:</strong> those letters show in a stand-in font from your computer, which another computer (or the export) may not have. Pick a font that has them.</li>
+  <li><strong>I can't find the exported file:</strong> it's in your browser's download folder. See <a href="#export">Export</a> for making the browser ask where to save.</li>
+  <li><strong>A .flyer file seems not to open:</strong> look under <b>Template → Mine</b>: it's added there and chosen; click <b>Apply</b>.</li>
+  <li><strong>Undo went too far:</strong> Redo (<kbd>⇧⌘Z</kbd>) brings it back.</li>
+</ul>
+</main>
+</div>
+<script>
+// Click a {slot} to copy it (with a short "Copied" note), so it can be pasted into a text in Flyer Builder.
+for (const c of document.querySelectorAll('code')) {
+  if (!/^\{[a-z_]+\}$/.test(c.textContent)) continue;
+  c.classList.add('slot'); c.title = 'Click to copy';
+  c.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(c.textContent); ok = true; } catch { const r = document.createRange(); r.selectNodeContents(c); getSelection().removeAllRanges(); getSelection().addRange(r); }
+    const b = c.getBoundingClientRect(), n = Object.assign(document.createElement('div'), { className: 'copied', textContent: ok ? 'Copied ' + c.textContent : 'Press ⌘C to copy' });
+    n.setAttribute('role', 'status'); n.style.left = (b.left + b.width / 2) + 'px'; n.style.top = (b.top - 4) + 'px';
+    document.body.append(n); setTimeout(() => n.remove(), 1400);
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+ "name": "Starfield Chrome",
+ "note": "Example 1 skeleton: starfield, chrome halo and hero, techno logo, wide small-caps corners, vertical SERIES, outlined guest names. Positions are fractions of the canvas. \"multi\" is the month layout used with 2+ events. Hero: two chrome Hand Nadia models (one mirrored) holding the halo; the credit line at the bottom is required (CC BY 4.0).",
+ "background": "#000000",
+ "palette": ["#04030a","#6a63e8","#c7aee6","#ff7a2a","#ffffff"],
+ "events": [{"series":"Your Series","date":"2026-08-28","start":"17:00","end":"23:00","venue":"","address":"","link":"","notes":"","guests":[{"name":"Special Guest","city":"","genre":"","time":""}],"custom":{}}],
+ "globalEffects": [],
+ "layers": [
+  {"type":"background","name":"Starfield","x":0.5,"y":0.5,"w":1,"h":1,"locked":true,"data":{"kind":"stars","c1":"#000000","c2":"#ffffff","c3":"#d6ceff","density":0.6,"glints":0.55,"variant":4}},
+  {"type":"shape","name":"Chrome halo","x":0.5,"y":0.47,"w":0.66,"h":0.6,"data":{"shape":"ring","fill":"#6a63e8","fill2":"#1a1450","bands":3,"thickness":0.075},"effects":[{"effect":"warp","params":{"amount":0.012,"scale":2.5}},{"look":"chrome-cosmos","macros":[0.75,0.55]}]},
+  {"type":"model","name":"Hero hand, left","x":0.29,"y":0.64,"w":0.62,"h":0.86,"rotation":-12,"data":{"source":"file","src":"lib:models/hand-nadia.glb","look":"chrome","tint":"#ffffff","roughness":0.1,"envPreset":"neon","yaw":-62,"pitch":8,"roll":0,"mirror":true,"zoom":1,"spin":0,"float":0,"exposure":1}},
+  {"type":"model","name":"Hero hand, right","x":0.71,"y":0.64,"w":0.62,"h":0.86,"rotation":12,"data":{"source":"file","src":"lib:models/hand-nadia.glb","look":"chrome","tint":"#ffffff","roughness":0.1,"envPreset":"neon","yaw":-62,"pitch":8,"roll":0,"mirror":false,"zoom":1,"spin":0,"float":0,"exposure":1}},
+  {"type":"shape","name":"Sparkle","x":0.25,"y":0.2,"w":0.05,"h":0.07,"data":{"shape":"star4","fill":"#ffffff","glow":0.012,"glowColor":"#cfc8ff"}},
+  {"type":"shape","name":"Sparkle","x":0.44,"y":0.6,"w":0.035,"h":0.05,"data":{"shape":"star4","fill":"#ffffff","glow":0.01,"glowColor":"#cfc8ff"}},
+  {"type":"shape","name":"Sparkle","x":0.76,"y":0.66,"w":0.04,"h":0.06,"data":{"shape":"star4","fill":"#ffffff","glow":0.01,"glowColor":"#cfc8ff"}},
+  {"type":"text","name":"Logo","x":0.503,"y":0.065,"w":0.562,"h":0.06,"data":{"text":"{artist}","font":"Tektur","weight":700,"case":"upper","size":0.06,"fit":"width","fill":false,"outline":{"color":"#c7aee6","width":0.022,"double":true},"tracking":0.02}},
+  {"type":"text","name":"Presents","x":0.52,"y":0.124,"w":0.2,"h":0.03,"data":{"text":"Presents","font":"Michroma","size":0.016,"case":"upper","color":"#ffffff","tracking":0.12}},
+  {"type":"text","name":"Date","x":0.095,"y":0.039,"w":0.18,"h":0.07,"data":{"text":"{month} {day}\n{year}","font":"Michroma","size":0.0165,"case":"upper","color":"#ffffff","tracking":0.12,"lineHeight":2,"fit":"box"}},
+  {"type":"text","name":"Time","x":0.947,"y":0.039,"w":0.1,"h":0.07,"data":{"text":"{start}\n{end}","font":"Michroma","size":0.0165,"case":"upper","color":"#ffffff","tracking":0.12,"lineHeight":2,"fit":"box"}},
+  {"type":"text","name":"Series (vertical)","x":0.518,"y":0.388,"w":0.08,"h":0.37,"data":{"text":"{series}","font":"Michroma","size":0.04,"case":"upper","color":"#c7aee6","vertical":true,"lineHeight":2.05,"fit":"box"}},
+  {"type":"text","name":"Guests","x":0.5,"y":0.89,"w":0.93,"h":0.065,"data":{"text":"{guests_line}","font":"Tektur","weight":400,"size":0.06,"case":"upper","fill":false,"outline":{"color":"#ffffff","width":0.02,"double":true},"tracking":0.55,"fit":"width"}},
+  {"type":"text","name":"Credit (3D hand)","x":0.5,"y":0.972,"w":0.8,"h":0.015,"data":{"text":"3D hand: Hand Nadia by 3dscanservice, CC BY 4.0, Sketchfab","font":"Michroma","size":0.0075,"color":"#8e88c0","tracking":0.06,"align":"center","fit":"box"}}
+ ],
+ "multi": [
+  {"type":"background","name":"Starfield","x":0.5,"y":0.5,"w":1,"h":1,"locked":true,"data":{"kind":"stars","c1":"#000000","c2":"#ffffff","c3":"#d6ceff","density":0.6,"glints":0.55,"variant":4}},
+  {"type":"shape","name":"Chrome halo","x":0.5,"y":0.385,"w":0.5,"h":0.45,"data":{"shape":"ring","fill":"#6a63e8","fill2":"#1a1450","bands":3,"thickness":0.075},"effects":[{"effect":"warp","params":{"amount":0.012,"scale":2.5}},{"look":"chrome-cosmos","macros":[0.75,0.55]}]},
+  {"type":"image","name":"Hero (drop a render or photo)","x":0.5,"y":0.45,"w":0.8,"h":0.62,"data":{"src":"","fit":"cover"},"effects":[{"look":"chrome-cosmos","macros":[0.6,0.5]}]},
+  {"type":"shape","name":"Sparkle","x":0.25,"y":0.2,"w":0.05,"h":0.07,"data":{"shape":"star4","fill":"#ffffff","glow":0.012,"glowColor":"#cfc8ff"}},
+  {"type":"shape","name":"Sparkle","x":0.44,"y":0.6,"w":0.035,"h":0.05,"data":{"shape":"star4","fill":"#ffffff","glow":0.01,"glowColor":"#cfc8ff"}},
+  {"type":"shape","name":"Sparkle","x":0.76,"y":0.56,"w":0.04,"h":0.06,"data":{"shape":"star4","fill":"#ffffff","glow":0.01,"glowColor":"#cfc8ff"}},
+  {"type":"text","name":"Logo","x":0.503,"y":0.065,"w":0.562,"h":0.06,"data":{"text":"{artist}","font":"Tektur","weight":700,"case":"upper","size":0.06,"fit":"width","fill":false,"outline":{"color":"#c7aee6","width":0.022,"double":true},"tracking":0.02}},
+  {"type":"text","name":"Presents","x":0.52,"y":0.124,"w":0.2,"h":0.03,"data":{"text":"Presents","font":"Michroma","size":0.016,"case":"upper","color":"#ffffff","tracking":0.12}},
+  {"type":"text","name":"Date","x":0.095,"y":0.039,"w":0.18,"h":0.07,"data":{"text":"{month}\n{year}","font":"Michroma","size":0.0165,"case":"upper","color":"#ffffff","tracking":0.12,"lineHeight":2,"fit":"box"}},
+  {"type":"text","name":"Series (vertical)","x":0.518,"y":0.34,"w":0.08,"h":0.28,"data":{"text":"{series}","font":"Michroma","size":0.04,"case":"upper","color":"#c7aee6","vertical":true,"lineHeight":2.05,"fit":"box"}},
+  {"type":"events","name":"Event list","x":0.5,"y":0.83,"w":0.88,"h":0.25,"data":{"mode":"list","row":"{wd} {day}|{venue}|{start}","font":"Michroma","weight":400,"size":0.026,"case":"upper","tracking":0.1,"lineHeight":1.9,"color":"#ffffff","accent":"#c7aee6","columns":"auto","rules":true}}
+ ]
+}

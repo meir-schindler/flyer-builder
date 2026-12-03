@@ -1,0 +1,7 @@
+node_modules/
+.DS_Store
+__pycache__/
+*.pyc
+.env*
+# fonts are copied in by `npm run vendor`
+app/library/fonts/*/

@@ -1,0 +1,22 @@
+{
+ "name": "Month List",
+ "note": "Generic month flyer: title, month, and a list of every event (rows of date · venue · time).",
+ "background": "#000000",
+ "palette": ["#03020a","#3b2a8f","#e07bd8","#ff7a3d","#fbeaff"],
+ "globalEffects": [{"effect":"grain","params":{"amount":0.06}}],
+ "layers": [
+  {"type":"background","name":"Nebula","x":0.5,"y":0.5,"w":1,"h":1,"locked":true,"data":{"kind":"nebula","c1":"#03020a","c2":"#3b2a8f","c3":"#ff7a3d","scale":1.6,"intensity":0.9,"density":0.45,"variant":7}},
+  {"type":"text","name":"Artist","x":0.5,"y":0.09,"w":0.7,"h":0.04,"data":{"text":"{artist} presents","font":"Lexend Zetta","weight":400,"size":0.022,"case":"upper","tracking":0.12,"color":"#fbeaff","fit":"box"}},
+  {"type":"text","name":"Series","x":0.5,"y":0.22,"w":0.88,"h":0.17,"data":{"text":"{series}","font":"Zen Dots","weight":400,"size":0.15,"case":"upper","color":"#fbeaff","fit":"width","glow":{"color":"#e07bd8","blur":0.25}}},
+  {"type":"text","name":"Month","x":0.5,"y":0.355,"w":0.7,"h":0.05,"data":{"text":"{month} {year}","font":"Lexend Zetta","weight":700,"size":0.034,"case":"upper","tracking":0.2,"color":"#e07bd8","fit":"box"}},
+  {"type":"events","name":"Event list","x":0.5,"y":0.64,"w":0.86,"h":0.42,"data":{"mode":"list","row":"{wd} {day}|{venue}|{start}","font":"Lexend Zetta","weight":400,"size":0.03,"case":"upper","tracking":0.06,"lineHeight":1.9,"color":"#fbeaff","accent":"#ff7a3d","columns":"auto","rules":true}}
+ ],
+ "multi": [
+  {"type":"background","name":"Nebula","x":0.5,"y":0.5,"w":1,"h":1,"locked":true,"data":{"kind":"nebula","c1":"#03020a","c2":"#3b2a8f","c3":"#ff7a3d","scale":1.6,"intensity":0.9,"density":0.45,"variant":7}},
+  {"type":"text","name":"Artist","x":0.5,"y":0.09,"w":0.7,"h":0.04,"data":{"text":"{artist} presents","font":"Lexend Zetta","weight":400,"size":0.022,"case":"upper","tracking":0.12,"color":"#fbeaff","fit":"box"}},
+  {"type":"text","name":"Series","x":0.5,"y":0.22,"w":0.88,"h":0.17,"data":{"text":"{series}","font":"Zen Dots","weight":400,"size":0.15,"case":"upper","color":"#fbeaff","fit":"width","glow":{"color":"#e07bd8","blur":0.25}}},
+  {"type":"text","name":"Month","x":0.5,"y":0.355,"w":0.7,"h":0.05,"data":{"text":"{month} {year}","font":"Lexend Zetta","weight":700,"size":0.034,"case":"upper","tracking":0.2,"color":"#e07bd8","fit":"box"}},
+  {"type":"events","name":"Event list","x":0.5,"y":0.64,"w":0.86,"h":0.42,"data":{"mode":"list","row":"{wd} {day}|{venue}|{start}","font":"Lexend Zetta","weight":400,"size":0.03,"case":"upper","tracking":0.06,"lineHeight":1.9,"color":"#fbeaff","accent":"#ff7a3d","columns":"auto","rules":true}}
+ ],
+ "events": [{"series":"Your Series","date":"2026-12-04","start":"17:00","end":"23:00","venue":"","address":"","link":"","notes":"","guests":[],"custom":{}}]
+}

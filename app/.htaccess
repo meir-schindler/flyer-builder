@@ -1,0 +1,6 @@
+# Tells the web host (Apache, e.g. SiteGround) the file types it doesn't know by itself.
+# Without the .mjs line the browser refuses the app's code and the page stays empty.
+AddType text/javascript .mjs
+AddType application/wasm .wasm
+AddType model/gltf-binary .glb
+AddType application/octet-stream .hdr

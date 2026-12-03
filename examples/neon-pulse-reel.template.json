@@ -1,0 +1,40 @@
+{
+ "kind": "flyer-builder-template",
+ "version": 1,
+ "name": "Neon Pulse Reel (example, no assets)",
+ "format": "reel",
+ "duration": 12,
+ "cover": 11.5,
+ "background": "#05030c",
+ "palette": ["#05030c", "#5a2bff", "#c9a2ff", "#ff3df2", "#f5ecff"],
+ "events": [
+  { "series": "Series", "date": "2027-01-15", "start": "21:00", "end": "02:00", "venue": "Venue Name",
+    "address": "Street Address", "link": "https://example.com/tickets", "notes": "", "guests": [], "custom": {} }
+ ],
+ "fields": [],
+ "globalEffects": [],
+ "layers": [
+  { "type": "background", "name": "Nebula", "locked": true, "x": 0.5, "y": 0.5, "w": 1.4, "h": 1.4,
+    "data": { "kind": "nebula" },
+    "tracks": { "scale": { "mode": "ab", "min": 0.5, "max": 2, "from": 1, "to": 1.25, "start": 0, "dur": 12, "ease": "out" } } },
+  { "type": "model", "name": "Chrome knot", "x": 0.5, "y": 0.4, "w": 0.8, "h": 0.45,
+    "data": { "source": "shape", "shape": "torusKnot", "look": "chrome", "envPreset": "neon", "roughness": 0.12, "yaw": 20, "pitch": 10, "zoom": 1, "exposure": 1 },
+    "motions": [{ "id": "turntable" }, { "id": "float" }],
+    "effects": [{ "effect": "glow", "params": { "threshold": 0.7, "radius": 18, "strength": 0.35, "tint": "#c9a2ff" } }] },
+  { "type": "text", "name": "Title", "x": 0.5, "y": 0.13, "w": 0.9, "h": 0.12,
+    "data": { "text": "{series}", "font": "Orbitron", "weight": 900, "size": 0.09, "color": "#f5ecff", "align": "center", "fit": "box", "case": "upper", "tracking": 0.08 },
+    "anim": { "in": "glitch", "delay": 0.3, "dur": 1.5 } },
+  { "type": "text", "name": "Date and time", "x": 0.5, "y": 0.7, "w": 0.86, "h": 0.06,
+    "data": { "text": "{date_long} · {start}", "font": "Michroma", "weight": 400, "size": 0.032, "color": "#c9a2ff", "align": "center", "fit": "box", "case": "upper", "tracking": 0.1 },
+    "anim": { "in": "typewriter", "delay": 1.8, "dur": 2 } },
+  { "type": "text", "name": "Venue", "x": 0.5, "y": 0.76, "w": 0.86, "h": 0.05,
+    "data": { "text": "{venue}", "font": "Michroma", "weight": 400, "size": 0.026, "color": "#f5ecff", "align": "center", "fit": "box", "case": "upper", "tracking": 0.1 },
+    "anim": { "in": "rise", "delay": 3.5, "dur": 1 } },
+  { "type": "shape", "name": "Neon bar", "x": 0.5, "y": 0.66, "w": 0.6, "h": 0.004,
+    "data": { "shape": "rect", "fill": "#ff3df2", "glow": 0.01, "glowColor": "#ff3df2" },
+    "motions": [{ "id": "flicker" }] },
+  { "type": "qr", "name": "Tickets QR", "x": 0.5, "y": 0.87, "w": 0.16, "h": 0.16,
+    "data": { "text": "{link}", "color": "#05030c", "color2": "#5a2bff", "bgColor": "#ffffff", "bg": true },
+    "anim": { "in": "fade", "delay": 4.5, "dur": 1 } }
+ ]
+}
